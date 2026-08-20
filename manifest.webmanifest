@@ -1,0 +1,11 @@
+{
+  "name": "Contacal",
+  "short_name": "Contacal",
+  "description": "Fitness, nutrizione, misure corporee e attività fisica con dati locali.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f5f0",
+  "theme_color": "#244b35"
+}
