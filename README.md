@@ -12,6 +12,8 @@ Non usa account, cloud, analytics o backend.
 - Micronutrienti estensibili e indicazione `parziale` quando un dato manca in alcuni alimenti.
 - Amminoacidi essenziali e non essenziali registrabili e conteggiati separatamente dalle proteine, per evitare doppi conteggi.
 - Aggiunta e modifica di alimenti, porzioni e nutrienti.
+- Catalogo alimentare separato in `data/foods.js`, aggiornabile senza modificare timer, grafici o diario.
+- Importazione sicura di alimenti da JSON/CSV ed esportazione del catalogo in formati riutilizzabili.
 - Aggiunta di nuove definizioni di nutrienti senza modificare il codice.
 - Integratori personalizzati salvabili con dose abituale (capsula, gocce, misurino ecc.) e somma automatica ai micronutrienti giornalieri.
 - Routine di integratori: più prodotti e relative dosi possono essere salvati in un gruppo e aggiunti alla giornata con un solo tocco, mantenendo anche l’inserimento singolo.
@@ -31,7 +33,8 @@ Non usa account, cloud, analytics o backend.
 
 - `index.html` — interfaccia.
 - `styles.css` — stile mobile-first.
-- `data/seed.js` — piccolo database iniziale di collaudo.
+- `data/foods.js` — catalogo alimentare separato dalla logica dell’app.
+- `data/seed.js` — definizioni dei nutrienti, integratori e attività iniziali.
 - `js/db.js` — IndexedDB.
 - `js/calculations.js` — formule e regole colori.
 - `js/charts.js` — grafici Canvas senza librerie esterne.
@@ -59,9 +62,17 @@ Poi aprire `http://localhost:8000`.
 
 È incluso anche `contacal-standalone.html`, che contiene CSS, dati e JavaScript in un solo file. L'apertura diretta tramite `file://` dipende dalle regole del browser per IndexedDB; su telefono è più affidabile usare GitHub Pages.
 
-## Dati nutrizionali iniziali
+## Catalogo alimentare
 
-Gli alimenti inclusi in `data/seed.js` servono a collaudare struttura e interfaccia e non costituiscono un archivio nutrizionale definitivo. Prima dell'uso reale, sostituire o verificare i valori con le fonti scelte.
+Gli alimenti sono conservati in `data/foods.js`, separati dal codice che gestisce diario, grafici, profilo, integratori e attività. Il catalogo comprende 234 alimenti. Oltre a carni, pesci, molluschi e verdure, include un repertorio molto più ampio di frutta, legumi, uova, latticini semplici, frutta secca, semi, oli, erbe e spezie. I valori nutrizionali del catalogo esteso sono stati trascritti dalle relative schede di valori-alimenti.com, riferite a 100 g, mantenendo i dati mancanti distinti dallo zero. Il catalogo è volutamente separato dal codice dell’app, così ulteriori ampliamenti possono essere effettuati senza modificare diario, grafici, timer o profilo.
+
+Dalla schermata **Alimenti** è possibile:
+- aggiungere o modificare manualmente un singolo alimento;
+- esportare l’intero catalogo in JSON;
+- scaricare un modello CSV con gli ID stabili dei nutrienti;
+- importare alimenti da JSON o CSV.
+
+L’importazione alimenti scrive esclusivamente negli archivi `foods` e, se fornito dal JSON, `nutrientDefinitions`: non modifica diario, profilo, misure, integratori o attività. Se un alimento importato ha lo stesso ID di uno esistente viene aggiornato; gli altri vengono aggiunti.
 
 La struttura distingue sempre un dato assente da un valore pari a zero: un nutriente mancante non viene automaticamente interpretato come `0`.
 
@@ -109,4 +120,4 @@ Fare periodicamente `Backup JSON completo`: IndexedDB è locale al browser e pu�
 
 ## Versione
 
-Prototipo V1 `0.6.2` — 20 agosto 2026.
+Prototipo V1 `0.9.4` — 20 agosto 2026.

@@ -23,7 +23,8 @@
     const x=i=>pad.l+(i*(w-pad.l-pad.r)/Math.max(1,points.length-1));
     const y=v=>pad.t+(max-v)*(h-pad.t-pad.b)/(max-min);
     ctx.font='12px Georgia, serif'; ctx.textAlign='right'; ctx.textBaseline='middle';
-    for(let i=0;i<4;i++){ const v=min+(max-min)*i/3; const yy=y(v); ctx.globalAlpha=.18; ctx.beginPath();ctx.moveTo(pad.l,yy);ctx.lineTo(w-pad.r,yy);ctx.stroke();ctx.globalAlpha=1;ctx.fillText(v.toFixed(1),pad.l-6,yy); }
+    const tickStep=(max-min)/3; const tickDecimals=tickStep<0.01?3:(tickStep<0.1?2:1);
+    for(let i=0;i<4;i++){ const v=min+(max-min)*i/3; const yy=y(v); ctx.globalAlpha=.18; ctx.beginPath();ctx.moveTo(pad.l,yy);ctx.lineTo(w-pad.r,yy);ctx.stroke();ctx.globalAlpha=1;ctx.fillText(v.toFixed(tickDecimals),pad.l-6,yy); }
     ctx.lineWidth=2.5; ctx.beginPath(); points.forEach((p,i)=>{const xx=x(i),yy=y(p.value); if(i===0)ctx.moveTo(xx,yy); else ctx.lineTo(xx,yy);}); ctx.stroke();
     points.forEach((p,i)=>{ctx.beginPath();ctx.arc(x(i),y(p.value),3,0,Math.PI*2);ctx.fill();});
     ctx.textAlign='left'; ctx.fillText(points[0].label,pad.l,h-10); ctx.textAlign='right'; ctx.fillText(points[points.length-1].label,w-pad.r,h-10);
